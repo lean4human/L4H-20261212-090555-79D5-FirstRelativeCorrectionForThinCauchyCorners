@@ -24,6 +24,30 @@
           "value": "它确定线性修正，并给出误差对长边的一阶依赖。"
         }
       },
+      "review": {
+        "boundary_cases": "Equal lengths, normalized short length one half and infinite long length belong to the domain. The zero-length convention describes the model before the positive short-length restriction for the expansion.",
+        "correspondence": {
+          "conclusion": "For every admissible rectangle the integral operator is trace class and its normalized full trace norm has the stated linear coefficient with one absolute quadratic remainder bound.",
+          "correspondence": "Multiplication by the positive scale restores the physical lengths. A Boolean chooses which side is shorter, and an optional length gives the positive half-line and its arctangent value.",
+          "definitions": "Lean uses the complex Lebesgue Hilbert space on the real line, with a zero-extended kernel and the variational full trace norm. The long-side integrals use the same unit-scale functions as the source.",
+          "hypotheses": "The scale is positive and the shorter side has positive normalized length at most one half. The longer side is at least as long and can be a half-line. Both placements of the shorter side are covered.",
+          "reviewer": "site-review-uvUz0ddAKj9zNKyFHnB3VmuZBZcijvdGQxwHDRqzp2U",
+          "scope": "The registration answers the first-correction request in the second checklist item. That item also asks for a leading estimate with an explicit error constant. The later comment derives sign and sharpness consequences from the correction.",
+          "source_statement": "Loning’s original second checklist item explicitly asks to check the first correction. The theorem in the later comment specifies the coefficient and an absolute quadratic remainder."
+        },
+        "dependencies": "The written proof uses dilation and transpose, convergence in trace norm of the rank-one series, a two-row Gram computation, and Taylor expansion of the square root on an interval bounded away from zero.",
+        "domains": "The scale and the normalized shorter length are real. The normalized longer length is a finite real satisfying the order restriction or a positive half-line. Operators are bounded and complex linear on the Lebesgue Hilbert space.",
+        "evidence": {
+          "audit_sha256": "864bc9b4371f0923bbc84dd83518b66dc2b2630606f1dc4ed5731159b994bef3",
+          "owner_pull_request": 2,
+          "proposal_sha256": "36a41efd7ade5fbe41b86db93825f49c7b9406f61536d10ab3a9cff9e1c82e9d"
+        },
+        "nonvacuity": "Unit scale and both normalized lengths one half satisfy the hypotheses. A shorter interval of that length with a long half-line also satisfies them. The leading denominator is positive throughout the admissible range.",
+        "preparer": "site-publication-229350560aafabb406b6d81f4cc1b16fae2577b7",
+        "reviewer": "site-review-uvUz0ddAKj9zNKyFHnB3VmuZBZcijvdGQxwHDRqzp2U",
+        "source_sha256": "afa9eda9a3339741cbf11d921e688af3c4fa9228e74d9bce2ea224094b614436",
+        "target_digest": "d75b137d90df5af6ce570315c71e5b3d12eb28c19f9688dc75ff798e015b79e5"
+      },
       "source": {
         "authors": [
           "loning"
@@ -34,7 +58,7 @@
         "revision": "229350560aafabb406b6d81f4cc1b16fae2577b7",
         "sha256": "afa9eda9a3339741cbf11d921e688af3c4fa9228e74d9bce2ea224094b614436"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d75b137d90df5af6ce570315c71e5b3d12eb28c19f9688dc75ff798e015b79e5"
     }
   }
