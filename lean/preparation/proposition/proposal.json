@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a>0$ and $L,R\\in[0,\\infty]$ with $m=\\min(L,R)<\\infty$ and $M=\\max(L,R)$. Use complex Lebesgue $L^2$ spaces on the open intervals, with $L^2(0,0)=\\{0\\}$. Let $C_{a,L,R}\\colon L^2(0,R)\\to L^2(0,L)$ be the integral operator with kernel $[a-i(u+v)]^{-1}$. ",
+      "id": "corner-kernel",
+      "lean_fragment": "noncomputable def cauchyOnRectangle (left right : Set ℝ) (K : ℝ → ℝ → ℂ)\n    (x y : ℝ) : ℂ :=\n  left.indicator (fun u => right.indicator (K u) y) x\n\nnoncomputable def cauchyRectangleKernel (a : ℝ) (left right : Set ℝ) : ℝ → ℝ → ℂ :=\n  cauchyOnRectangle left right\n    (fun u v => ((a : ℂ) - Complex.I * ((u : ℂ) + (v : ℂ)))⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The kernel may be extended by zero to the full real line.",
+      "id": "operator-representation",
+      "lean_fragment": "abbrev CauchyCornerHilbert := Lp ℂ 2 (volume : Measure ℝ)\n\nabbrev CauchyCornerOperator := CauchyCornerHilbert →L[ℂ] CauchyCornerHilbert\n\nnoncomputable def cauchyKernelPairing (K : ℝ → ℝ → ℂ)\n    (f g : CauchyCornerHilbert) : ℂ :=\n  ∫ x : ℝ, star (g x) * (∫ y : ℝ, K x y * f y)\n\ndef cauchyRepresents (K : ℝ → ℝ → ℂ) (T : CauchyCornerOperator) : Prop :=\n  ∀ f g : CauchyCornerHilbert, inner ℂ g (T f) = cauchyKernelPairing K f g",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\|\\cdot\\|_1$ for the full trace norm. The kernel may be extended by zero to the full real line.",
+      "id": "full-trace-norm",
+      "lean_fragment": "def cauchyTraceSums (pairing : CauchyCornerHilbert → CauchyCornerHilbert → ℂ) : Set ℝ :=\n  {r | ∃ (n : ℕ) (input output : Fin n → CauchyCornerHilbert),\n    Orthonormal ℂ input ∧ Orthonormal ℂ output ∧\n      (∑ j, ‖pairing (input j) (output j)‖) = r}\n\ndef cauchyIsTraceClass (T : CauchyCornerOperator) : Prop :=\n  BddAbove (cauchyTraceSums (fun f g => inner ℂ g (T f)))\n\nnoncomputable def cauchyFullTraceNorm (T : CauchyCornerOperator) : ℝ :=\n  sSup (cauchyTraceSums (fun f g => inner ℂ g (T f)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $r=m/a$ and $s=M/a$. Assume $0<r\\le 1/2$",
+      "id": "normalized-lengths",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ K : ℝ, 0 ≤ K ∧\n    ∀ (a r : ℝ) (long : Option ℝ) (shortOutput : Bool),\n      0 < a → 0 < r → r ≤ 1 / 2 → cauchyLengthAtLeast r long →\n      ∃ T : CauchyCornerOperator,\n        cauchyRepresents (cauchyCornerKernel a (a * r) (long.map (fun s => a * s)) shortOutput) T ∧\n          cauchyIsTraceClass T ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with an absolute remainder constant, uniformly over $s\\ge r$ including $s=\\infty$.",
+      "id": "finite-and-infinite-long-side",
+      "lean_fragment": "def cauchyLongInterval : Option ℝ → Set ℝ\n  | some b => Ioo 0 b\n  | none => Ioi 0\n\ndef cauchyLengthAtLeast (m : ℝ) : Option ℝ → Prop\n  | some b => m ≤ b\n  | none => True\n\nnoncomputable def cauchyCornerKernel (a m : ℝ) (long : Option ℝ)\n    (shortOutput : Bool) : ℝ → ℝ → ℂ :=\n  if shortOutput then cauchyRectangleKernel a (Ioo 0 m) (cauchyLongInterval long)\n  else cauchyRectangleKernel a (cauchyLongInterval long) (Ioo 0 m)\n\nnoncomputable def cauchyLongAngle : Option ℝ → ℝ\n  | some b => Real.arctan b\n  | none => Real.pi / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In units with $a=1$, set $q(v)=(1-iv)^{-1}$, $p(v)=iq(v)^2$,",
+      "id": "first-two-kernels",
+      "lean_fragment": "noncomputable def cauchyThinQ (v : ℝ) : ℂ :=\n  (1 - Complex.I * (v : ℂ))⁻¹\n\nnoncomputable def cauchyThinP (v : ℝ) : ℂ :=\n  Complex.I * (cauchyThinQ v) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$B=\\arctan s=\\int_0^s|q(v)|^2\\,dv,\\quad D=\\int_0^s|p(v)|^2\\,dv,\\quad Z=\\int_0^s\\overline{q(v)}p(v)\\,dv.$$",
+      "id": "coefficient-integrals",
+      "lean_fragment": "noncomputable def cauchyThinCorrection (long : Option ℝ) : ℝ :=\n  let b := cauchyLongAngle long\n  let d := ∫ v in cauchyLongInterval long, ‖cauchyThinP v‖ ^ 2\n  let z := ∫ v in cauchyLongInterval long, star (cauchyThinQ v) * cauchyThinP v\n  (z.re / b + Real.sqrt (d / b - ‖z‖ ^ 2 / b ^ 2) / Real.sqrt 3) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the first relative correction to $\\sqrt{r\\arctan s}$ in the full trace norm. Prove the expansion\n$$\\frac{\\|C_{a,L,R}\\|_1}{\\sqrt{r\\arctan s}}\n =1+\\frac r2\\left(\\frac{\\operatorname{Re}Z}{B}+\\frac1{\\sqrt3}\n \\sqrt{\\frac DB-\\frac{|Z|^2}{B^2}}\\right)+O(r^2),$$\nwith an absolute remainder constant, uniformly over $s\\ge r$ including $s=\\infty$.",
+      "id": "uniform-first-correction",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ K : ℝ, 0 ≤ K ∧\n    ∀ (a r : ℝ) (long : Option ℝ) (shortOutput : Bool),\n      0 < a → 0 < r → r ≤ 1 / 2 → cauchyLengthAtLeast r long →\n      ∃ T : CauchyCornerOperator,\n        cauchyRepresents (cauchyCornerKernel a (a * r) (long.map (fun s => a * s)) shortOutput) T ∧\n          cauchyIsTraceClass T ∧\n          |cauchyFullTraceNorm T / Real.sqrt (r * cauchyLongAngle long) -\n            1 - r * cauchyThinCorrection long| ≤ K * r ^ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-45bb38dc225c1007dbcf02b8f859861d2d78a158",
+  "reading": {
+    "en": {
+      "contribution": "The target identifies the coefficient linear in the scaled short length and requires a quadratic remainder with one absolute bound across every allowed long side, including the half-line.",
+      "credit": "GitHub author loning asked for the first correction in the second checklist item of Trureturing Books issue 10057 and supplied the written proof in a later comment on that issue.",
+      "motivation": "The original question asks how the long side influences the trace norm of a rectangular Cauchy corner after the leading square-root behavior has been factored out.",
+      "statement": "Determine the first relative correction to $\\sqrt{r\\arctan s}$ in the full trace norm. Prove the expansion\n$$\\frac{\\|C_{a,L,R}\\|_1}{\\sqrt{r\\arctan s}}\n =1+\\frac r2\\left(\\frac{\\operatorname{Re}Z}{B}+\\frac1{\\sqrt3}\n \\sqrt{\\frac DB-\\frac{|Z|^2}{B^2}}\\right)+O(r^2),$$\nwith an absolute remainder constant, uniformly over $s\\ge r$ including $s=\\infty$.",
+      "title": "First relative correction for thin Cauchy corners"
+    },
+    "zh": {
+      "contribution": "冻结命题确定归一化短边长度的线性系数，并要求同一个绝对常数统一控制所有允许的长边所对应的二次余项，包含半直线情形。",
+      "credit": "GitHub 用户 loning 在 Trureturing Books 第 10057 号议题清单第二项提出核验首个修正，并在同一议题的后续评论中给出书面证明。",
+      "motivation": "原问题关注矩形柯西角算子的完整迹范数，并询问提取平方根主项后，长边如何影响首个相对修正。",
+      "statement": "求完整迹范数相对主项 $\\sqrt{r\\arctan s}$ 的首个修正。证明展开式\n$$\\frac{\\|C_{a,L,R}\\|_1}{\\sqrt{r\\arctan s}}\n =1+\\frac r2\\left(\\frac{\\operatorname{Re}Z}{B}+\\frac1{\\sqrt3}\n \\sqrt{\\frac DB-\\frac{|Z|^2}{B^2}}\\right)+O(r^2),$$\n其中余项常数绝对且对 $s\\ge r$ 一致，包括 $s=\\infty$。",
+      "title": "薄边柯西角算子迹范数的首个相对修正"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-090555-79D5-FirstRelativeCorrectionForThinCauchyCorners",
+  "review_scope": {
+    "boundary_cases": "The statement includes a tie, normalized short length one half, and an infinite longer side. A zero shorter side is excluded by the positive short-length hypothesis for the normalized trace norm.",
+    "correspondence": {
+      "conclusion": "The representing operator is trace class and its normalized full trace norm equals one plus the stated linear correction up to a quadratic remainder controlled by one absolute constant.",
+      "correspondence": "Positive dilation recovers the original lengths, the two Boolean values preserve both placements of the short side, and the target gives the long-side half-line its explicit arctangent value.",
+      "definitions": "The target uses the zero-extended Cauchy kernel on complex Lebesgue space, the variational full trace norm, normalized side lengths, and the two coefficient functions and their integrals.",
+      "hypotheses": "The scale is positive. The minimum side is finite and has positive normalized length at most one half. The maximum side is at least the minimum, and either side can be shorter.",
+      "reviewer": "site-review-r8ZYB86jsXjrxLdCgTZx6dR2lW-IcmM1je4G-OP-bas",
+      "scope": "The registration covers the separately requested first-correction part of the second checklist item. The leading explicit relative error and the cell-edge normalization have their own registered targets.",
+      "source_statement": "The second checklist item of loning’s original issue asks to check the first correction. The follow-up theorem and Thin-side expansion section give the exact coefficient and absolute remainder."
+    },
+    "dependencies": "The written argument uses unitary dilation, transpose invariance, a trace-norm convergent rank-one expansion, the two-row Gram trace and determinant, and a uniform square-root estimate.",
+    "domains": "Real positive scales and normalized short lengths, optional real long lengths representing finite intervals or the half-line, and bounded operators on the complex Lebesgue Hilbert space on the real line.",
+    "nonvacuity": "Equal positive side lengths and positive finite sides against the half-line both satisfy the hypotheses. The leading square root is strictly positive for every admissible rectangle.",
+    "preparer": "site-publication-45bb38dc225c1007dbcf02b8f859861d2d78a158",
+    "reviewer": "site-review-r8ZYB86jsXjrxLdCgTZx6dR2lW-IcmM1je4G-OP-bas",
+    "source_sha256": "50b1d08a687d1229d6a71e1e88fe43461b8a7d4b3391f9f9ccc13c0c3688ad19",
+    "target_digest": "83ac73eb2912802b4d9e9aea4b2debdd349ccf5e17b7c9f3b7fbd33e06b67dbf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "loning"
+    ],
+    "locator": "Second checklist item, verify the first correction. 核对清单第二项，核验首个相对修正。",
+    "path": "README.md",
+    "prior_credit": "loning supplied the subsequent written proof in the same issue thread. The first relative correction in Theorem and the two-row Gram calculation and remainder estimate in Thin-side expansion. loning 在同一议题的后续评论中给出了书面证明。定理中的首个相对修正公式，以及薄边展开一节的两行格拉姆矩阵计算与余项估计。",
+    "revision": "45bb38dc225c1007dbcf02b8f859861d2d78a158",
+    "sha256": "50b1d08a687d1229d6a71e1e88fe43461b8a7d4b3391f9f9ccc13c0c3688ad19"
+  },
+  "source_digest": "50b1d08a687d1229d6a71e1e88fe43461b8a7d4b3391f9f9ccc13c0c3688ad19",
+  "sources": {
+    "README.md": {
+      "sha256": "50b1d08a687d1229d6a71e1e88fe43461b8a7d4b3391f9f9ccc13c0c3688ad19"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory Set Filter\nopen scoped BigOperators ENNReal\n\nabbrev CauchyCornerHilbert := Lp ℂ 2 (volume : Measure ℝ)\n\nabbrev CauchyCornerOperator := CauchyCornerHilbert →L[ℂ] CauchyCornerHilbert\n\nnoncomputable def cauchyKernelPairing (K : ℝ → ℝ → ℂ)\n    (f g : CauchyCornerHilbert) : ℂ :=\n  ∫ x : ℝ, star (g x) * (∫ y : ℝ, K x y * f y)\n\ndef cauchyRepresents (K : ℝ → ℝ → ℂ) (T : CauchyCornerOperator) : Prop :=\n  ∀ f g : CauchyCornerHilbert, inner ℂ g (T f) = cauchyKernelPairing K f g\n\ndef cauchyTraceSums (pairing : CauchyCornerHilbert → CauchyCornerHilbert → ℂ) : Set ℝ :=\n  {r | ∃ (n : ℕ) (input output : Fin n → CauchyCornerHilbert),\n    Orthonormal ℂ input ∧ Orthonormal ℂ output ∧\n      (∑ j, ‖pairing (input j) (output j)‖) = r}\n\ndef cauchyIsTraceClass (T : CauchyCornerOperator) : Prop :=\n  BddAbove (cauchyTraceSums (fun f g => inner ℂ g (T f)))\n\nnoncomputable def cauchyFullTraceNorm (T : CauchyCornerOperator) : ℝ :=\n  sSup (cauchyTraceSums (fun f g => inner ℂ g (T f)))\n\nnoncomputable def cauchyOnRectangle (left right : Set ℝ) (K : ℝ → ℝ → ℂ)\n    (x y : ℝ) : ℂ :=\n  left.indicator (fun u => right.indicator (K u) y) x\n\nnoncomputable def cauchyRectangleKernel (a : ℝ) (left right : Set ℝ) : ℝ → ℝ → ℂ :=\n  cauchyOnRectangle left right\n    (fun u v => ((a : ℂ) - Complex.I * ((u : ℂ) + (v : ℂ)))⁻¹)\n\ndef cauchyLongInterval : Option ℝ → Set ℝ\n  | some b => Ioo 0 b\n  | none => Ioi 0\n\ndef cauchyLengthAtLeast (m : ℝ) : Option ℝ → Prop\n  | some b => m ≤ b\n  | none => True\n\nnoncomputable def cauchyCornerKernel (a m : ℝ) (long : Option ℝ)\n    (shortOutput : Bool) : ℝ → ℝ → ℂ :=\n  if shortOutput then cauchyRectangleKernel a (Ioo 0 m) (cauchyLongInterval long)\n  else cauchyRectangleKernel a (cauchyLongInterval long) (Ioo 0 m)\n\nnoncomputable def cauchyLongAngle : Option ℝ → ℝ\n  | some b => Real.arctan b\n  | none => Real.pi / 2\n\nnoncomputable def cauchyThinQ (v : ℝ) : ℂ :=\n  (1 - Complex.I * (v : ℂ))⁻¹\n\nnoncomputable def cauchyThinP (v : ℝ) : ℂ :=\n  Complex.I * (cauchyThinQ v) ^ 2\n\nnoncomputable def cauchyThinCorrection (long : Option ℝ) : ℝ :=\n  let b := cauchyLongAngle long\n  let d := ∫ v in cauchyLongInterval long, ‖cauchyThinP v‖ ^ 2\n  let z := ∫ v in cauchyLongInterval long, star (cauchyThinQ v) * cauchyThinP v\n  (z.re / b + Real.sqrt (d / b - ‖z‖ ^ 2 / b ^ 2) / Real.sqrt 3) / 2\n\ndef wishpool_target_prop : Prop :=\n  ∃ K : ℝ, 0 ≤ K ∧\n    ∀ (a r : ℝ) (long : Option ℝ) (shortOutput : Bool),\n      0 < a → 0 < r → r ≤ 1 / 2 → cauchyLengthAtLeast r long →\n      ∃ T : CauchyCornerOperator,\n        cauchyRepresents (cauchyCornerKernel a (a * r) (long.map (fun s => a * s)) shortOutput) T ∧\n          cauchyIsTraceClass T ∧\n          |cauchyFullTraceNorm T / Real.sqrt (r * cauchyLongAngle long) -\n            1 - r * cauchyThinCorrection long| ≤ K * r ^ 2\n",
+    "state": "preparing",
+    "target_digest": "83ac73eb2912802b4d9e9aea4b2debdd349ccf5e17b7c9f3b7fbd33e06b67dbf"
+  },
+  "target_id": "proposition"
+}
