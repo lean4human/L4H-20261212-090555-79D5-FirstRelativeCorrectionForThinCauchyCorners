@@ -24,6 +24,30 @@
           "value": "它确定线性修正，并给出误差对长边的一阶依赖。"
         }
       },
+      "review": {
+        "boundary_cases": "The statement includes a tie, normalized short length one half, and an infinite longer side. A zero shorter side is excluded by the positive short-length hypothesis for the normalized trace norm.",
+        "correspondence": {
+          "conclusion": "The representing operator is trace class and its normalized full trace norm equals one plus the stated linear correction up to a quadratic remainder controlled by one absolute constant.",
+          "correspondence": "Positive dilation recovers the original lengths, the two Boolean values preserve both placements of the short side, and the target gives the long-side half-line its explicit arctangent value.",
+          "definitions": "The target uses the zero-extended Cauchy kernel on complex Lebesgue space, the variational full trace norm, normalized side lengths, and the two coefficient functions and their integrals.",
+          "hypotheses": "The scale is positive. The minimum side is finite and has positive normalized length at most one half. The maximum side is at least the minimum, and either side can be shorter.",
+          "reviewer": "site-review-r8ZYB86jsXjrxLdCgTZx6dR2lW-IcmM1je4G-OP-bas",
+          "scope": "The registration covers the separately requested first-correction part of the second checklist item. The leading explicit relative error and the cell-edge normalization have their own registered targets.",
+          "source_statement": "The second checklist item of loning’s original issue asks to check the first correction. The follow-up theorem and Thin-side expansion section give the exact coefficient and absolute remainder."
+        },
+        "dependencies": "The written argument uses unitary dilation, transpose invariance, a trace-norm convergent rank-one expansion, the two-row Gram trace and determinant, and a uniform square-root estimate.",
+        "domains": "Real positive scales and normalized short lengths, optional real long lengths representing finite intervals or the half-line, and bounded operators on the complex Lebesgue Hilbert space on the real line.",
+        "evidence": {
+          "audit_sha256": "9845ddd49a50edbb10a4c499747e8c4412075d0a448435ba881f697862e8ee35",
+          "owner_pull_request": 1,
+          "proposal_sha256": "233b87b76541d5d645398676703e32dd780d5b2ca1c163f36cd03b8beaeb4d9c"
+        },
+        "nonvacuity": "Equal positive side lengths and positive finite sides against the half-line both satisfy the hypotheses. The leading square root is strictly positive for every admissible rectangle.",
+        "preparer": "site-publication-45bb38dc225c1007dbcf02b8f859861d2d78a158",
+        "reviewer": "site-review-r8ZYB86jsXjrxLdCgTZx6dR2lW-IcmM1je4G-OP-bas",
+        "source_sha256": "50b1d08a687d1229d6a71e1e88fe43461b8a7d4b3391f9f9ccc13c0c3688ad19",
+        "target_digest": "83ac73eb2912802b4d9e9aea4b2debdd349ccf5e17b7c9f3b7fbd33e06b67dbf"
+      },
       "source": {
         "authors": [
           "loning"
@@ -34,7 +58,7 @@
         "revision": "45bb38dc225c1007dbcf02b8f859861d2d78a158",
         "sha256": "50b1d08a687d1229d6a71e1e88fe43461b8a7d4b3391f9f9ccc13c0c3688ad19"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "83ac73eb2912802b4d9e9aea4b2debdd349ccf5e17b7c9f3b7fbd33e06b67dbf"
     }
   }
