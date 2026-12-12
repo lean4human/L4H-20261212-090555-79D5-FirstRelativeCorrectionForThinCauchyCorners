@@ -31,11 +31,11 @@
         "locator": "Second checklist item, verify the first correction. 核对清单第二项，核验首个相对修正。",
         "path": "README.md",
         "prior_credit": "loning supplied the subsequent written proof in the same issue thread. The first relative correction in Theorem and the two-row Gram calculation and remainder estimate in Thin-side expansion. loning 在同一议题的后续评论中给出了书面证明。定理中的首个相对修正公式，以及薄边展开一节的两行格拉姆矩阵计算与余项估计。",
-        "revision": "45bb38dc225c1007dbcf02b8f859861d2d78a158",
-        "sha256": "50b1d08a687d1229d6a71e1e88fe43461b8a7d4b3391f9f9ccc13c0c3688ad19"
+        "revision": "229350560aafabb406b6d81f4cc1b16fae2577b7",
+        "sha256": "afa9eda9a3339741cbf11d921e688af3c4fa9228e74d9bce2ea224094b614436"
       },
       "state": "preparing",
-      "target_digest": "83ac73eb2912802b4d9e9aea4b2debdd349ccf5e17b7c9f3b7fbd33e06b67dbf"
+      "target_digest": "d75b137d90df5af6ce570315c71e5b3d12eb28c19f9688dc75ff798e015b79e5"
     }
   }
 }
