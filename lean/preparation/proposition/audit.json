@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The kernel vanishes beyond the rectangle, including any finite endpoint. The omitted endpoints are Lebesgue null sets.",
+      "clause": "corner-kernel",
+      "conclusion": "The kernel defines the source operator from the right Lebesgue space to the left Lebesgue space after zero extension.",
+      "definitions": "The first indicator selects the output interval and the second selects the input interval. The complex reciprocal has the negative imaginary term from the sum of both distances.",
+      "dependencies": "The model uses Lebesgue measure, complex reciprocal arithmetic and the two open interval indicators.",
+      "hypotheses": "Positive scale gives the denominator a positive real part. The thin hypotheses give a finite, positive shorter interval.",
+      "nonvacuity": "Unit scale with both lengths one half yields a nonzero kernel on a rectangle of positive measure.",
+      "quantifiers": "Each admissible positive scale and ordered pair of side lengths determines one rectangular kernel.",
+      "scope_and_credit": "Loning specifies this same single-corner kernel in the original issue and gives its full-line realization in the later comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same formula represents both orientations and the half-line case. Endpoint values of representatives have no effect on either Lebesgue integral.",
+      "clause": "operator-representation",
+      "conclusion": "The pairing condition identifies the integral operator with the map obtained by restricting inputs and extending outputs by zero.",
+      "definitions": "The full-line space is complex Lebesgue square-integrable functions. The output test is conjugated and the kernel integrates the input variable first.",
+      "dependencies": "The source uses the square-integrable kernel construction and the convention that the complex inner product is linear in its second argument.",
+      "hypotheses": "Positive scale and finite shorter length ensure the kernel is square integrable on the rectangle, including a long half-line.",
+      "nonvacuity": "An operator satisfying all pairings is unique, since pairing with every test vector separates output vectors.",
+      "quantifiers": "Each admissible rectangle has a bounded complex-linear operator witness whose pairing equation holds for every pair of Hilbert space test vectors.",
+      "scope_and_credit": "The full-line realization comes from the model of Loning’s written result. The replacement marks the real-volume Hilbert abbreviation noncomputable.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two empty systems supply zero in the set of sums. Zero extension appends only zero singular values and preserves the norm.",
+      "clause": "full-trace-norm",
+      "conclusion": "The numerator measures the full trace norm of the single rectangular corner on the whole-line realization.",
+      "definitions": "Upper boundedness of the absolute matrix-coefficient sums characterizes trace class. Their supremum is the sum of the singular values.",
+      "dependencies": "The equivalence with the source definition uses the Hilbert space variational characterization of the nuclear norm.",
+      "hypotheses": "The same representing operator is required to be trace class before its full trace norm is used in the inequality.",
+      "nonvacuity": "Singular vector systems realize the finite partial sums of singular values. The trace-class bound controls the supremum of all the sums.",
+      "quantifiers": "The variational sums range over every finite length and every pair of orthonormal systems of that length in the input and output space.",
+      "scope_and_credit": "Loning defines the full norm in the written model. The normalization of a block deletion at a cell edge is a separate question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality of the two lengths makes both orientations give the same rectangle. The upper endpoint one half is included.",
+      "clause": "normalized-lengths",
+      "conclusion": "The same coefficient and absolute bound apply whether the shorter interval is the input interval or the output interval.",
+      "definitions": "Dividing physical lengths by the positive scale gives the normalized pair. Lean reconstructs the physical pair by multiplying the finite components by that scale.",
+      "dependencies": "The source uses a unitary dilation to cancel the original scale and transpose invariance to exchange input and output lengths.",
+      "hypotheses": "The normalized shorter length is strictly positive, is at most one half, and is at most the normalized longer length.",
+      "nonvacuity": "Equal normalized lengths of one half at unit scale satisfy the full length and scale restrictions for either orientation.",
+      "quantifiers": "The estimate ranges over all positive scales, admissible normalized shorter and longer lengths, and both placements of the short interval.",
+      "scope_and_credit": "The issue gives the minimum and maximum length convention. The later theorem gives the precise positive thin range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Only the longer interval can be infinite. Positive scaling preserves a half-line, and the shorter interval stays finite.",
+      "clause": "finite-and-infinite-long-side",
+      "conclusion": "The inequality applies directly with the half-line arctangent and the same coefficient integrals there.",
+      "definitions": "A finite parameter selects the open interval and its usual arctangent. The absent finite value selects the positive half-line and half of pi.",
+      "dependencies": "The defining scalar integrals converge on the half-line, and dilation leaves the interval invariant as a set.",
+      "hypotheses": "A finite longer length meets the condition of being at least the positive shorter length. The order condition is automatic for the half-line.",
+      "nonvacuity": "Choosing the half-line at unit scale and short length one half gives an admissible rectangle in the infinite branch.",
+      "quantifiers": "One universal longer-side parameter ranges over finite lengths and the infinite half-line branch with the same remainder constant.",
+      "scope_and_credit": "The written first-correction estimate includes the half-line itself. The original first checklist item separately asks about convergence to that operator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first denominator has real part one even at a finite endpoint or arbitrarily far out along the long half-line.",
+      "clause": "first-two-kernels",
+      "conclusion": "The two definitions reproduce the constant and the linear coefficients of the source kernel in the short coordinate.",
+      "definitions": "The first function is the reciprocal of one minus the imaginary unit times the longer coordinate. The second is the imaginary unit times the square of the first.",
+      "dependencies": "The written proof identifies the functions by expanding a geometric series in the product of the short variable and the first function.",
+      "hypotheses": "The functions are evaluated in units with scale one after dilation, with an ordinary finite interval or a half-line as the integration domain.",
+      "nonvacuity": "At zero the first function is one and the second is the imaginary unit. On the domain both are bounded in magnitude by one.",
+      "quantifiers": "The two scalar functions are defined on real inputs and evaluated on the same normalized longer interval for every allowed rectangle.",
+      "scope_and_credit": "The theorem and thin-side expansion of Loning’s written result give the sign and exponent of both functions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the half-line the first integral is half of pi and the other two converge. Cauchy–Schwarz makes the expression under the square root nonnegative.",
+      "clause": "coefficient-integrals",
+      "conclusion": "The coefficient uses the real part of the mixed integral divided by the first quantity and the square root of the normalized Gram determinant divided by the square root of three.",
+      "definitions": "The first quantity equals the arctangent by integrating the modulus squared of the first function. The other two use the modulus squared of the second function and the conjugate of the first times the second.",
+      "dependencies": "The arctangent primitive identifies the first integral. The two-row Gram calculation gives the determinant term and the stated order of conjugation.",
+      "hypotheses": "The long length is positive or infinite, so the first quantity is positive. The first and second functions are square integrable on the interval.",
+      "nonvacuity": "A positive integration length and a nowhere-zero first function make the leading normalizer positive. The square root is defined also at a zero Gram determinant.",
+      "quantifiers": "For each admissible normalized longer length, the three coefficient quantities are determined by that length and one common integration interval.",
+      "scope_and_credit": "Loning’s theorem defines the three coefficients in unit-scale coordinates and the written proof identifies their roles in the trace norm.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same quadratic bound covers equal sides, short ratio one half, and a long half-line. The expansion excludes zero shorter length by hypothesis.",
+      "clause": "uniform-first-correction",
+      "conclusion": "The asserted proof direction bounds the absolute difference between the normalized full trace norm and one plus the linear correction by the constant times the squared short ratio.",
+      "definitions": "The denominator is the square root of the product of normalized short length and long arctangent. The coefficient definition includes the overall factor of one half.",
+      "dependencies": "The written proof derives the uniform error from the finite rank trace norm, Taylor expansion away from zero and the trace-norm estimate for the omitted terms.",
+      "hypotheses": "The expansion concerns positive scale, positive normalized short length at most one half, and a longer side at least as long or infinite.",
+      "nonvacuity": "The denominator is strictly positive for all allowed inputs, and the quadratic bound specifies the first relative coefficient as the short ratio tends to zero at fixed positive long length.",
+      "quantifiers": "One nonnegative real constant is chosen before the scale, both normalized lengths and the choice of which side is shorter.",
+      "scope_and_credit": "The second checklist item independently requests this correction. The half-line sign and the sharpness of the leading error are consequences recorded in the later comment.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "36a41efd7ade5fbe41b86db93825f49c7b9406f61536d10ab3a9cff9e1c82e9d",
+  "repository": "lean4human/L4H-20261212-090555-79D5-FirstRelativeCorrectionForThinCauchyCorners",
+  "reviewer_operation": "site-review-uvUz0ddAKj9zNKyFHnB3VmuZBZcijvdGQxwHDRqzp2U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second checklist item in the original issue independently asks to check the first correction after requesting the leading bound. The later theorem gives the exact coefficient, the positive thin range and the half-line convention, and its proof supplies one uniform quadratic remainder. The frozen clauses account for the kernel and operator, the full trace norm, the normalized domain in both orientations, the coefficient functions and integrals, and the final positive estimate. The leading bound with its explicit constant and the separate limit and normalization questions have their own registrations.",
+  "source_digest": "afa9eda9a3339741cbf11d921e688af3c4fa9228e74d9bce2ea224094b614436",
+  "target_id": "proposition"
+}
