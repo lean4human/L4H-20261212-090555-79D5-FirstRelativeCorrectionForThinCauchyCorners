@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-090555-79D5-FirstRelativeCorrectionForThinCauchyCorners",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the first relative correction to $\\sqrt{r\\arctan s}$ in the full trace norm. Prove the expansion\n$$\\frac{\\|C_{a,L,R}\\|_1}{\\sqrt{r\\arctan s}}\n =1+\\frac r2\\left(\\frac{\\operatorname{Re}Z}{B}+\\frac1{\\sqrt3}\n \\sqrt{\\frac DB-\\frac{|Z|^2}{B^2}}\\right)+O(r^2),$$\nwith an absolute remainder constant, uniformly over $s\\ge r$ including $s=\\infty$.",
+          "title": "First relative correction for thin Cauchy corners",
+          "value": "It identifies the linear correction and resolves the dependence of the error on the longer side to first order."
+        },
+        "zh": {
+          "statement": "求完整迹范数相对主项 $\\sqrt{r\\arctan s}$ 的首个修正。证明展开式\n$$\\frac{\\|C_{a,L,R}\\|_1}{\\sqrt{r\\arctan s}}\n =1+\\frac r2\\left(\\frac{\\operatorname{Re}Z}{B}+\\frac1{\\sqrt3}\n \\sqrt{\\frac DB-\\frac{|Z|^2}{B^2}}\\right)+O(r^2),$$\n其中余项常数绝对且对 $s\\ge r$ 一致，包括 $s=\\infty$。",
+          "title": "薄边柯西角算子迹范数的首个相对修正",
+          "value": "它确定线性修正，并给出误差对长边的一阶依赖。"
+        }
+      },
+      "source": {
+        "authors": [
+          "loning"
+        ],
+        "locator": "Second checklist item, verify the first correction. 核对清单第二项，核验首个相对修正。",
+        "path": "README.md",
+        "prior_credit": "loning supplied the subsequent written proof in the same issue thread. The first relative correction in Theorem and the two-row Gram calculation and remainder estimate in Thin-side expansion. loning 在同一议题的后续评论中给出了书面证明。定理中的首个相对修正公式，以及薄边展开一节的两行格拉姆矩阵计算与余项估计。",
+        "revision": "45bb38dc225c1007dbcf02b8f859861d2d78a158",
+        "sha256": "50b1d08a687d1229d6a71e1e88fe43461b8a7d4b3391f9f9ccc13c0c3688ad19"
+      },
+      "state": "preparing",
+      "target_digest": "83ac73eb2912802b4d9e9aea4b2debdd349ccf5e17b7c9f3b7fbd33e06b67dbf"
+    }
+  }
 }
